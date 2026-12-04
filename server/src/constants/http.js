@@ -14,7 +14,7 @@ export const HTTP_STATUS = Object.freeze({
   SERVICE_UNAVAILABLE: 503,
 });
 
-/** Machine-readable error codes — the frontend switches on these. */
+/** Machine-readable error codes - the frontend switches on these. */
 export const ERROR_CODES = Object.freeze({
   VALIDATION_ERROR: 'VALIDATION_ERROR',
   UNAUTHORIZED: 'UNAUTHORIZED',

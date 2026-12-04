@@ -23,7 +23,7 @@ async function setupSeededUsersReady() {
   };
 }
 
-describeDb('teacher API (`/api/teacher`) — integration & resource isolation', () => {
+describeDb('teacher API (`/api/teacher`) - integration & resource isolation', () => {
   let app;
   let fx;
 

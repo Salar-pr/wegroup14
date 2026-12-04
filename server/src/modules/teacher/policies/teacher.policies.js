@@ -1,5 +1,5 @@
 /**
- * Teacher module — Resource-level ownership & assignment policies.
+ * Teacher module - Resource-level ownership & assignment policies.
  */
 import { prisma } from '../../../config/database.js';
 import { forbidden, notFound } from '../../../errors/AppError.js';

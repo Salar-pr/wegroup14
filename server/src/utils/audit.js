@@ -1,7 +1,7 @@
 /**
  * Audit trail writer.
  *
- * Callers pass *non-sensitive* metadata only — the logger/DB layer redacts
+ * Callers pass *non-sensitive* metadata only - the logger/DB layer redacts
  * anything that looks like a password, token or hash.
  */
 import { prisma } from '../config/database.js';

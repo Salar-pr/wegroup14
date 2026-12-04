@@ -1,18 +1,7 @@
 /**
- * Parent API — mounted at /api/parent (see routes/index.js, owned by TASK 01).
- *
- * Every `/children/:studentId*` route re-validates the ParentStudent link via
- * `assertStudentReadAccess` inside the service layer — the `studentId` from
- * the URL is never trusted on its own.
- *
- * Messaging note: the integration contract (`routes/index.js`) only
- * auto-mounts admin/teacher/student/parent routers — there is no dedicated
- * `/api/messages` mount point, and that file is frozen (TASK 01 owns it).
- * Since Task 03 messaging is scoped to "parent ↔ school administration", the
- * parent-facing endpoints are exposed here under `/api/parent/messages`
- * instead of a top-level `/api/messages`. The underlying service
- * (`modules/messages/messages.service.js`) is role-aware so an admin router
- * (Task 02) can reuse it for the manager's reply capability without changes.
+ * Parent routes, mounted at /api/parent.
+ * Every /children/:studentId route checks the parent-student link in the
+ * service layer. Messages to the school office live under /api/parent/messages.
  */
 import { Router } from 'express';
 import { authenticate, requirePasswordChanged } from '../middlewares/authenticate.js';
@@ -70,7 +59,7 @@ parentRouter.get(
 );
 parentRouter.get('/announcements', parentController.getAnnouncements);
 
-/* ── Messaging (parent ↔ school administration) ── */
+// Messaging (parent ↔ school administration)
 parentRouter.post(
   '/messages',
   validate({ body: sendMessageSchema }),

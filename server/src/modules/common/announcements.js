@@ -1,10 +1,9 @@
 /**
  * Announcement read-access shared between the student and parent modules.
  *
- * An announcement is visible to a caller when either:
- *  - it targets audience `ALL` or the caller's own audience type
- *    (`STUDENTS` / `PARENTS`), or
- *  - it is explicitly narrowed to one of the caller's classrooms.
+ * An announcement is visible when it is published and not expired, its
+ * audience is `ALL` or the caller's own type, and, if it is limited to some
+ * classrooms, the caller belongs to one of them.
  */
 import { prisma } from '../../config/database.js';
 import { forbidden, notFound } from '../../errors/AppError.js';
@@ -30,20 +29,53 @@ export function formatAnnouncement(announcement) {
 }
 
 /**
- * @param {'STUDENTS'|'PARENTS'} audienceType
- * @param {string[]} classroomIds classrooms the caller may see narrowed announcements for
+ * Prisma filter for announcements a caller may see right now.
+ * The audience must match (or be unset) AND, when the announcement is narrowed
+ * to classrooms, one of them must be the caller's.
+ */
+function visibleWhere(audienceType, classroomIds, now) {
+  return {
+    AND: [
+      { publishedAt: { lte: now } },
+      { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+      {
+        OR: [
+          { audiences: { none: {} } },
+          { audiences: { some: { audience: { in: ['ALL', audienceType] } } } },
+        ],
+      },
+      {
+        OR: [
+          { classrooms: { none: {} } },
+          ...(classroomIds.length > 0
+            ? [{ classrooms: { some: { classroomId: { in: classroomIds } } } }]
+            : []),
+        ],
+      },
+    ],
+  };
+}
+
+function isVisible(announcement, audienceType, classroomIds, now) {
+  if (announcement.publishedAt > now) return false;
+  if (announcement.expiresAt && announcement.expiresAt <= now) return false;
+
+  const audienceTypes = announcement.audiences.map((item) => item.audience);
+  const audienceOk =
+    audienceTypes.length === 0 || audienceTypes.includes('ALL') || audienceTypes.includes(audienceType);
+  const classroomOk =
+    announcement.classrooms.length === 0 ||
+    announcement.classrooms.some((item) => classroomIds.includes(item.classroomId));
+  return audienceOk && classroomOk;
+}
+
+/**
+ * @param {'STUDENTS'|'PARENTS'|'TEACHERS'} audienceType
+ * @param {string[]} classroomIds classrooms the caller belongs to
  */
 export async function listAnnouncementsForAudience(audienceType, classroomIds = []) {
-  const now = new Date();
-  const orConditions = [{ audiences: { some: { audience: { in: ['ALL', audienceType] } } } }];
-  if (classroomIds.length > 0) {
-    orConditions.push({ classrooms: { some: { classroomId: { in: classroomIds } } } });
-  }
-
   const announcements = await prisma.announcement.findMany({
-    where: {
-      AND: [{ OR: orConditions }, { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }],
-    },
+    where: visibleWhere(audienceType, classroomIds, new Date()),
     include: INCLUDE,
     orderBy: [{ isPinned: 'desc' }, { publishedAt: 'desc' }],
   });
@@ -57,11 +89,9 @@ export async function getAnnouncementForAudience(announcementId, audienceType, c
     include: INCLUDE,
   });
   if (!announcement) throw notFound('اطلاعیه یافت نشد.');
-
-  const audienceTypes = announcement.audiences.map((item) => item.audience);
-  const classroomMatch = announcement.classrooms.some((item) => classroomIds.includes(item.classroomId));
-  const allowed = audienceTypes.includes('ALL') || audienceTypes.includes(audienceType) || classroomMatch;
-  if (!allowed) throw forbidden('شما به این اطلاعیه دسترسی ندارید.');
+  if (!isVisible(announcement, audienceType, classroomIds, new Date())) {
+    throw forbidden('شما به این اطلاعیه دسترسی ندارید.');
+  }
 
   return formatAnnouncement(announcement);
 }

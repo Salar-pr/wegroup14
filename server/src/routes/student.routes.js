@@ -1,8 +1,6 @@
 /**
- * Student API — mounted at /api/student (see routes/index.js, owned by TASK 01).
- *
- * Every endpoint resolves the acting student from `req.auth.userId`; a student
- * id is NEVER accepted from the URL/body here — see `getOwnStudentContext`.
+ * Student routes, mounted at /api/student.
+ * The student is always taken from the logged-in user, never from the URL or body.
  */
 import { Router } from 'express';
 import { authenticate, requirePasswordChanged } from '../middlewares/authenticate.js';

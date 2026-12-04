@@ -1,5 +1,5 @@
 /**
- * Admin — A. User Management Service.
+ * Admin - A. User Management Service.
  *
  * Handles listing, searching, creating, updating, deactivating/reactivating,
  * resetting passwords, and safely changing non-manager user roles.

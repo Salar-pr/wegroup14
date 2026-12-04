@@ -2,11 +2,11 @@
  * Role-based access control + resource-level policies (IDOR defence).
  *
  * Guarantees verified here:
- *  • MANAGER sees everything, other roles are refused by role middleware.
- *  • A forged access token cannot escalate the role (role is re-read from the DB).
- *  • STUDENT only reaches their own student profile.
- *  • PARENT only reaches linked children, read-only.
- *  • TEACHER only reaches assigned classrooms/subjects.
+ *  - MANAGER sees everything, other roles are refused by role middleware.
+ *  - A forged access token cannot escalate the role (role is re-read from the DB).
+ *  - STUDENT only reaches their own student profile.
+ *  - PARENT only reaches linked children, read-only.
+ *  - TEACHER only reaches assigned classrooms/subjects.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import express from 'express';
@@ -131,7 +131,7 @@ describeDb('role & resource authorization', () => {
     await prisma.user.delete({ where: { id: deactivated.id } });
   });
 
-  /* ───────────── resource-level policies ───────────── */
+  // resource-level policies
 
   it('manager can read every student profile', async () => {
     const allowed = await readableStudentIds(authOf(fixtures.manager));
@@ -164,7 +164,7 @@ describeDb('role & resource authorization', () => {
       assertStudentReadAccess(authOf(fixtures.parentUser), fixtures.otherStudent.id),
     ).rejects.toThrowError(/دسترسی ندارید/);
 
-    // Parents are read-only by contract.
+    // Parents are read-only.
     await expect(
       assertStudentWriteAccess(authOf(fixtures.parentUser), fixtures.student.id),
     ).rejects.toThrowError(/اجازه تغییر/);
@@ -183,7 +183,7 @@ describeDb('role & resource authorization', () => {
       assertStudentWriteAccess(authOf(fixtures.teacherUser), fixtures.student.id),
     ).resolves.toBe(true);
 
-    // Second student sits in another classroom → forbidden.
+    // Second student sits in another classroom -> forbidden.
     await expect(
       assertStudentWriteAccess(authOf(fixtures.teacherUser), fixtures.otherStudent.id),
     ).rejects.toThrowError(/معلم این کلاس نیستید/);

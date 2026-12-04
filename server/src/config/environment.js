@@ -2,7 +2,7 @@
  * Environment loading + validation (fail fast, never log secrets).
  *
  * Every process that imports the app validates the environment exactly once.
- * Validation errors list the offending variable *names* only — never values.
+ * Validation errors list the offending variable *names* only - never values.
  */
 import 'dotenv/config';
 import { z } from 'zod';
@@ -59,7 +59,7 @@ if (!parsed.success) {
   const problems = parsed.error.issues
     .map((issue) => `  • ${issue.path.join('.') || '(root)'}: ${issue.message}`)
     .join('\n');
-  // Deliberately no values — only variable names and reasons.
+  // Deliberately no values - only variable names and reasons.
   throw new Error(`Invalid environment configuration:\n${problems}`);
 }
 

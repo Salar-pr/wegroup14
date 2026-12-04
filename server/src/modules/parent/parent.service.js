@@ -1,9 +1,7 @@
 /**
- * Parent module — business logic.
- *
- * IMPORTANT: every function that takes a `studentId` from a URL param MUST
- * call `assertStudentReadAccess` first. A parent must never reach a student
- * outside their own `ParentStudent` links by editing the URL.
+ * Parent services.
+ * Anything that takes a studentId from the URL calls assertStudentReadAccess
+ * first, so a parent can only see their own children.
  */
 import { prisma } from '../../config/database.js';
 import { notFound } from '../../errors/AppError.js';

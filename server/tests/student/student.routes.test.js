@@ -1,5 +1,5 @@
 /**
- * Student API — integration tests against a real PostgreSQL test database.
+ * Student API - integration tests against a real PostgreSQL test database.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
@@ -140,6 +140,87 @@ describeDb('student API', () => {
     expect(ids).toContain(fixtures.studentsAnnouncement.id);
     expect(ids).not.toContain(fixtures.teachersOnlyAnnouncement.id);
     expect(ids).not.toContain(fixtures.parentsAnnouncement.id);
+  });
+
+  it('treats a submission on the due day as on time and locks graded work', async () => {
+    const today = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`);
+    const dueToday = await prisma.homework.create({
+      data: {
+        title: 'تمرین امروز',
+        description: 'تحویل تا پایان امروز',
+        classroomId: fixtures.classroom.id,
+        subjectId: fixtures.subject.id,
+        teacherProfileId: fixtures.teacher.id,
+        assignedAt: today,
+        dueDate: today,
+      },
+    });
+
+    const first = await request(app)
+      .post(`/api/student/homework/${dueToday.id}/submissions`)
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ answerText: 'پاسخ' });
+    expect(first.status).toBe(201);
+    expect(first.body.data.status).toBe('SUBMITTED');
+
+    await prisma.homeworkSubmission.update({
+      where: {
+        submission_homework_student_unique: {
+          homeworkId: dueToday.id,
+          studentProfileId: fixtures.student.id,
+        },
+      },
+      data: { status: 'GRADED', score: 18 },
+    });
+
+    const again = await request(app)
+      .post(`/api/student/homework/${dueToday.id}/submissions`)
+      .set('Authorization', `Bearer ${studentToken}`)
+      .send({ answerText: 'پاسخ دوم' });
+    expect(again.status).toBe(409);
+  });
+
+  it('hides class announcements of other classrooms and scheduled ones', async () => {
+    const otherClass = await prisma.announcement.create({
+      data: {
+        title: 'فقط کلاس دیگر',
+        body: 'متن',
+        authorUserId: fixtures.manager.id,
+        audiences: { create: [{ audience: 'STUDENTS' }] },
+        classrooms: { create: [{ classroomId: fixtures.otherClassroom.id }] },
+      },
+    });
+    const ownClass = await prisma.announcement.create({
+      data: {
+        title: 'کلاس خودم',
+        body: 'متن',
+        authorUserId: fixtures.manager.id,
+        audiences: { create: [{ audience: 'STUDENTS' }] },
+        classrooms: { create: [{ classroomId: fixtures.classroom.id }] },
+      },
+    });
+    const scheduled = await prisma.announcement.create({
+      data: {
+        title: 'زمان‌بندی‌شده',
+        body: 'متن',
+        authorUserId: fixtures.manager.id,
+        publishedAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+        audiences: { create: [{ audience: 'ALL' }] },
+      },
+    });
+
+    const response = await request(app)
+      .get('/api/student/announcements')
+      .set('Authorization', `Bearer ${studentToken}`);
+    const ids = response.body.data.map((a) => a.id);
+    expect(ids).toContain(ownClass.id);
+    expect(ids).not.toContain(otherClass.id);
+    expect(ids).not.toContain(scheduled.id);
+
+    const detail = await request(app)
+      .get(`/api/student/announcements/${otherClass.id}`)
+      .set('Authorization', `Bearer ${studentToken}`);
+    expect(detail.status).toBe(403);
   });
 
   it('a non-student role cannot call the student router', async () => {

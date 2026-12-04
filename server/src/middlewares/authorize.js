@@ -1,11 +1,11 @@
 /**
- * `authorize` — centralized role-based access control.
+ * `authorize` - centralized role-based access control.
  *
  * Usage:
  *   router.get('/', authenticate, authorize(ROLES.MANAGER), handler)
  *   router.get('/', authenticate, authorize([ROLES.MANAGER, ROLES.TEACHER]), handler)
  *
- * Role checks are ALWAYS enforced here — never trust the frontend.
+ * Role checks are ALWAYS enforced here - never trust the frontend.
  */
 import { forbidden, unauthorized } from '../errors/AppError.js';
 import { ALL_ROLES, ROLE_LABELS } from '../constants/roles.js';

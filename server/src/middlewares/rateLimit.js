@@ -1,9 +1,9 @@
 /**
  * Rate limiting (per IP, in-memory store by default).
  *
- * • globalApiLimiter  — coarse protection for the whole API.
- * • loginLimiter      — strict, keyed by IP + national ID to slow bruteforce.
- * • refreshLimiter    — prevents refresh-token hammering.
+ * - globalApiLimiter  - coarse protection for the whole API.
+ * - loginLimiter      - strict, keyed by IP + national ID to slow bruteforce.
+ * - refreshLimiter    - prevents refresh-token hammering.
  *
  * Handlers return the shared error envelope (not express-rate-limit's HTML).
  */

@@ -1,5 +1,5 @@
 /**
- * Admin — B. Student Management Service.
+ * Admin - B. Student Management Service.
  */
 import { prisma, withTransaction } from '../../../config/database.js';
 import { ROLES } from '../../../constants/roles.js';

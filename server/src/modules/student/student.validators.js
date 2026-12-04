@@ -22,7 +22,7 @@ export const announcementIdParamSchema = z.object({
 });
 
 /**
- * No real file storage exists yet — a submission only carries lightweight
+ * No real file storage exists yet - a submission only carries lightweight
  * metadata (answer text and/or an attachment *name*, never file bytes).
  */
 export const submitHomeworkBodySchema = z

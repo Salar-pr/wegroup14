@@ -34,7 +34,7 @@ export async function createApp() {
     }),
   );
 
-  /* 2. CORS — explicit origins only, credentials allowed for the refresh cookie */
+  /* 2. CORS - explicit origins only, credentials allowed for the refresh cookie */
   app.use(
     cors({
       origin: (origin, callback) => {
@@ -67,7 +67,7 @@ export async function createApp() {
 
   /* 6. API */
   app.use(config.apiPrefix, globalApiLimiter);
-  app.use(config.apiPrefix, await createApiRouter());
+  app.use(config.apiPrefix, createApiRouter());
 
   /* 7. 404 + centralized errors (must stay last) */
   app.use(notFoundHandler);

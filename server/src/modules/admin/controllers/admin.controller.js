@@ -1,5 +1,5 @@
 /**
- * Admin module — HTTP controllers.
+ * Admin module - HTTP controllers.
  *
  * Thin transport handlers delegating all business logic to Admin services
  * and formatting responses with the shared envelope (`sendSuccess`, `sendCreated`, `sendNoContent`).
@@ -21,7 +21,7 @@ function buildRequestContext(req) {
   };
 }
 
-/* ───────────────────────── A. User Management ───────────────────────── */
+// A. User Management
 
 export const listUsers = asyncHandler(async (req, res) => {
   const { data, meta } = await usersService.listUsers(req.query);
@@ -79,7 +79,7 @@ export const changeUserRole = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── B. Student Management ───────────────────────── */
+// B. Student Management
 
 export const listStudents = asyncHandler(async (req, res) => {
   const { data, meta } = await studentsService.listStudents(req.query);
@@ -142,7 +142,7 @@ export const getStudentAcademicHistory = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── C. Teacher Management ───────────────────────── */
+// C. Teacher Management
 
 export const listTeachers = asyncHandler(async (req, res) => {
   const { data, meta } = await teachersService.listTeachers(req.query);
@@ -205,7 +205,7 @@ export const getTeacherSchedule = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── D. Class Management ───────────────────────── */
+// D. Class Management
 
 export const listClasses = asyncHandler(async (req, res) => {
   const { data, meta } = await classesService.listClasses(req.query);
@@ -263,7 +263,7 @@ export const deleteScheduleSlot = asyncHandler(async (req, res) => {
   return sendNoContent(res);
 });
 
-/* ───────────────────────── E. Subject Management ───────────────────────── */
+// E. Subject Management
 
 export const listSubjects = asyncHandler(async (req, res) => {
   const { data, meta } = await classesService.listSubjects(req.query);
@@ -298,7 +298,7 @@ export const assignSubject = asyncHandler(async (req, res) => {
   return sendCreated(res, result);
 });
 
-/* ───────────────────────── F. Attendance Management ───────────────────────── */
+// F. Attendance Management
 
 export const listAttendance = asyncHandler(async (req, res) => {
   const { data, meta } = await academicsService.listAttendance(req.query);
@@ -324,7 +324,7 @@ export const updateAttendance = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── G. Grades Management ───────────────────────── */
+// G. Grades Management
 
 export const listGrades = asyncHandler(async (req, res) => {
   const { data, meta } = await academicsService.listGrades(req.query);
@@ -355,7 +355,7 @@ export const deleteGrade = asyncHandler(async (req, res) => {
   return sendNoContent(res);
 });
 
-/* ───────────────────────── H. Homework Management ───────────────────────── */
+// H. Homework Management
 
 export const listHomework = asyncHandler(async (req, res) => {
   const { data, meta } = await academicsService.listHomework(req.query);
@@ -406,7 +406,7 @@ export const updateHomeworkSubmission = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── I. Announcements ───────────────────────── */
+// I. Announcements
 
 export const listAnnouncements = asyncHandler(async (req, res) => {
   const { data, meta } = await schoolService.listAnnouncements(req.query);
@@ -447,7 +447,7 @@ export const deleteAnnouncement = asyncHandler(async (req, res) => {
   return sendNoContent(res);
 });
 
-/* ───────────────────────── J. Finance & Payments ───────────────────────── */
+// J. Finance & Payments
 
 export const listPayments = asyncHandler(async (req, res) => {
   const { data, meta } = await schoolService.listPayments(req.query);
@@ -487,7 +487,7 @@ export const getFinanceSummary = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── K. Dashboard & L. Settings ───────────────────────── */
+// K. Dashboard & L. Settings
 
 export const getDashboardOverview = asyncHandler(async (req, res) => {
   const result = await schoolService.getAdminDashboardOverview();

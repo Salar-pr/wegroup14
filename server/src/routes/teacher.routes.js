@@ -1,9 +1,6 @@
 /**
- * Teacher API router (`/api/teacher`).
- *
- * Auto-mounted by `server/src/routes/index.js` at `/api/teacher`.
- * Protected by `authenticate` -> `requirePasswordChanged` -> `authorize(ROLES.TEACHER)`
- * plus strict resource-level assignment/ownership checks in `teacher.policies.js`.
+ * Teacher routes, mounted at /api/teacher.
+ * Class/subject ownership is checked in teacher.policies.js.
  */
 import { Router } from 'express';
 import { ROLES } from '../constants/roles.js';
@@ -32,7 +29,7 @@ export const teacherRouter = Router();
 
 teacherRouter.use(authenticate, requirePasswordChanged, authorize(ROLES.TEACHER));
 
-/* ───────────────────────── Own Profile, Classes, Students, Subjects, Schedule ───────────────────────── */
+// Own Profile, Classes, Students, Subjects, Schedule
 teacherRouter.get('/profile', teacherController.getProfile);
 teacherRouter.get('/classes', teacherController.listClasses);
 teacherRouter.get(
@@ -53,7 +50,7 @@ teacherRouter.get(
 teacherRouter.get('/subjects', teacherController.listSubjects);
 teacherRouter.get('/schedule', teacherController.getSchedule);
 
-/* ───────────────────────── Attendance ───────────────────────── */
+// Attendance
 teacherRouter.get(
   '/attendance',
   validate({ query: listTeacherAttendanceQuerySchema }),
@@ -70,7 +67,7 @@ teacherRouter.patch(
   teacherController.updateAttendance,
 );
 
-/* ───────────────────────── Grades ───────────────────────── */
+// Grades
 teacherRouter.get(
   '/grades',
   validate({ query: listTeacherGradesQuerySchema }),
@@ -87,7 +84,7 @@ teacherRouter.patch(
   teacherController.updateGrade,
 );
 
-/* ───────────────────────── Homework & Submissions ───────────────────────── */
+// Homework & Submissions
 teacherRouter.get(
   '/homework',
   validate({ query: listTeacherHomeworkQuerySchema }),
@@ -122,7 +119,7 @@ teacherRouter.patch(
   teacherController.gradeHomeworkSubmission,
 );
 
-/* ───────────────────────── Class Announcements ───────────────────────── */
+// Class Announcements
 teacherRouter.get('/announcements', teacherController.listAnnouncements);
 teacherRouter.get(
   '/announcements/:id',

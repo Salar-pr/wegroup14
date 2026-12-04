@@ -1,5 +1,5 @@
 /**
- * Admin — I. Announcements, J. Finance, K. Dashboard & L. School Settings Services.
+ * Admin - I. Announcements, J. Finance, K. Dashboard & L. School Settings Services.
  */
 import crypto from 'node:crypto';
 import { prisma, withTransaction } from '../../../config/database.js';
@@ -44,7 +44,7 @@ export function formatAnnouncementAdmin(item) {
   };
 }
 
-/* ───────────────────────── I. Announcements ───────────────────────── */
+// I. Announcements
 
 export async function listAnnouncements(query) {
   const { page, pageSize, audience, classroomId, priority, includeArchived } = query;
@@ -288,7 +288,7 @@ export async function deleteAnnouncement(id, context = {}) {
   });
 }
 
-/* ───────────────────────── J. Finance & Payments ───────────────────────── */
+// J. Finance & Payments
 
 const PAYMENT_INCLUDE = {
   studentProfile: {
@@ -646,7 +646,7 @@ export async function getFinanceSummary(query = {}) {
   };
 }
 
-/* ───────────────────────── K. Dashboard & Reports ───────────────────────── */
+// K. Dashboard & Reports
 
 export async function getAdminDashboardOverview() {
   const todayUtc = toUtcDateOnly(new Date());
@@ -751,7 +751,7 @@ export async function getAdminDashboardOverview() {
   };
 }
 
-/* ───────────────────────── L. School Settings ───────────────────────── */
+// L. School Settings
 
 export async function getSchoolSettings() {
   const settings = await prisma.schoolSettings.upsert({

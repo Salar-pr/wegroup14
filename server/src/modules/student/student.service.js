@@ -1,14 +1,14 @@
 /**
- * Student module — business logic.
+ * Student module - business logic.
  *
  * Every function takes an already-resolved `studentProfileId` (or derives it
  * from the authenticated user id via `getOwnStudentContext`). Callers must
- * never accept a student profile id from the request body/query — only from
+ * never accept a student profile id from the request body/query - only from
  * the authenticated session (student) or from a policy-checked URL param
  * (parent module, see `parent.service.js`).
  */
 import { prisma } from '../../config/database.js';
-import { forbidden, notFound } from '../../errors/AppError.js';
+import { conflict, forbidden, notFound } from '../../errors/AppError.js';
 import { computeAttendanceStats, computeOverallAverage, computeSubjectAverages } from '../common/academic.js';
 import { getAnnouncementForAudience, listAnnouncementsForAudience } from '../common/announcements.js';
 
@@ -23,7 +23,7 @@ const USER_SELECT = {
 
 const SUBJECT_SELECT = { id: true, name: true, code: true };
 
-/** Resolves {id, classroomId} for the authenticated student — cheap, no joins. */
+/** Resolves {id, classroomId} for the authenticated student - cheap, no joins. */
 export async function getOwnStudentContext(userId) {
   const profile = await prisma.studentProfile.findUnique({
     where: { userId },
@@ -223,22 +223,32 @@ export async function getHomeworkDetail(homeworkId, studentProfileId, classroomI
 /**
  * Records that the student submitted a homework. There is no file storage in
  * this product yet, so only lightweight metadata (answer text / attachment
- * name / note) is accepted — nothing is persisted as a stored file, and the
+ * name / note) is accepted - nothing is persisted as a stored file, and the
  * Prisma schema has no column for submission content, so only the
  * status/timestamp are durably recorded.
  */
 export async function submitHomework({ homeworkId, studentProfileId, classroomId }) {
   const homework = await prisma.homework.findUnique({
     where: { id: homeworkId },
-    select: { id: true, classroomId: true, dueDate: true },
+    select: {
+      id: true,
+      classroomId: true,
+      dueDate: true,
+      submissions: { where: { studentProfileId }, select: { status: true } },
+    },
   });
   if (!homework) throw notFound('تکلیف یافت نشد.');
   if (!classroomId || homework.classroomId !== classroomId) {
     throw forbidden('شما فقط می‌توانید تکالیف کلاس خود را ارسال کنید.');
   }
+  if (homework.submissions[0]?.status === 'GRADED') {
+    throw conflict('این تکلیف نمره‌دهی شده و امکان ارسال دوباره ندارد.');
+  }
 
+  // dueDate is a DATE column (midnight UTC), so the whole due day is still on time.
+  const deadline = new Date(homework.dueDate.getTime() + 24 * 60 * 60 * 1000);
   const now = new Date();
-  const status = now > homework.dueDate ? 'LATE' : 'SUBMITTED';
+  const status = now >= deadline ? 'LATE' : 'SUBMITTED';
 
   const submission = await prisma.homeworkSubmission.upsert({
     where: { submission_homework_student_unique: { homeworkId, studentProfileId } },

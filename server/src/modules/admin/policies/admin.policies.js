@@ -1,5 +1,5 @@
 /**
- * Admin domain policies — Single-Manager invariant & self-protection rules.
+ * Admin domain policies - Single-Manager invariant & self-protection rules.
  *
  * Enforces both at the service/policy layer AND aligns with PostgreSQL's
  * partial unique index `users_single_manager_idx` (`ON users(role) WHERE role = 'MANAGER'`).

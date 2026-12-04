@@ -2,7 +2,7 @@
  * Access + refresh token primitives.
  *
  * Access token  : JWT (HS256), short lived, carries `sub`, `role`, `type`.
- * Refresh token : 48 random bytes, base64url — NEVER a JWT, so it can be
+ * Refresh token : 48 random bytes, base64url (not a JWT), so it can be
  *                 revoked server-side. Only its SHA-256 hash is persisted.
  */
 import crypto from 'node:crypto';

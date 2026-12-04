@@ -1,12 +1,6 @@
 /**
- * DEV-ONLY preview harness for the admin feature (not part of the app bundle).
- *
- * Purpose: let the team leader review the TASK 02 pages in the browser before
- * the one-line router swap described in `src/features/admin/INTEGRATION.md`
- * is applied. It never touches `src/app/` — it simply mounts `<AdminApp />`
- * inside the shared shell with a demo admin session.
- *
- * Run with:  npx vite --config tools/admin-preview/vite.preview.config.ts
+ * Dev-only preview of the admin panel with a demo admin session.
+ * Run with: npx vite --config tools/admin-preview/vite.preview.config.ts
  */
 import React from 'react';
 import ReactDOM from 'react-dom/client';

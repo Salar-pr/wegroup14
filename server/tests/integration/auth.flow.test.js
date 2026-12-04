@@ -47,7 +47,7 @@ describeDb('auth flow (integration)', () => {
     app = await createApp();
 
     // A throwaway app that mounts a route guarded by the *shared* middleware,
-    // mirroring how Task 02/03 routers must protect their endpoints.
+    // the same way the feature routers protect their endpoints.
     protectedApp = express();
     protectedApp.use(express.json());
     protectedApp.get(

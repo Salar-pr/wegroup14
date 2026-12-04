@@ -1,8 +1,5 @@
 /**
- * Administration API router (`/api/admin`).
- *
- * Auto-mounted by `server/src/routes/index.js` at `/api/admin`.
- * Strictly protected by `authenticate` -> `requirePasswordChanged` -> `managerOnly`.
+ * Admin routes, mounted at /api/admin. Manager only.
  */
 import { Router } from 'express';
 import { z } from 'zod';
@@ -78,7 +75,7 @@ export const adminRouter = Router();
 // Enforce authentication, completed initial password change, and sole MANAGER role on every endpoint
 adminRouter.use(authenticate, requirePasswordChanged, managerOnly);
 
-/* ───────────────────────── K. Dashboard & L. Settings ───────────────────────── */
+// K. Dashboard & L. Settings
 adminRouter.get('/dashboard', adminController.getDashboardOverview);
 adminRouter.get('/settings', adminController.getSettings);
 adminRouter.patch(
@@ -92,7 +89,7 @@ adminRouter.put(
   adminController.updateSettings,
 );
 
-/* ───────────────────────── A. User Management ───────────────────────── */
+// A. User Management
 adminRouter.get('/users', validate({ query: listUsersQuerySchema }), adminController.listUsers);
 adminRouter.post('/users', validate({ body: createUserBodySchema }), adminController.createUser);
 adminRouter.get('/users/:id', validate({ params: idParamSchema }), adminController.getUser);
@@ -122,7 +119,7 @@ adminRouter.patch(
   adminController.changeUserRole,
 );
 
-/* ───────────────────────── B. Student Management ───────────────────────── */
+// B. Student Management
 adminRouter.get(
   '/students',
   validate({ query: listStudentsQuerySchema }),
@@ -169,7 +166,7 @@ adminRouter.get(
   adminController.getStudentAcademicHistory,
 );
 
-/* ───────────────────────── C. Teacher Management ───────────────────────── */
+// C. Teacher Management
 adminRouter.get(
   '/teachers',
   validate({ query: listTeachersQuerySchema }),
@@ -216,7 +213,7 @@ adminRouter.get(
   adminController.getTeacherSchedule,
 );
 
-/* ───────────────────────── D. Class & Schedule Management ───────────────────────── */
+// D. Class & Schedule Management
 adminRouter.get(
   '/classes',
   validate({ query: listClassesQuerySchema }),
@@ -254,7 +251,7 @@ adminRouter.delete(
   adminController.deleteScheduleSlot,
 );
 
-/* ───────────────────────── E. Subject Management ───────────────────────── */
+// E. Subject Management
 adminRouter.get(
   '/subjects',
   validate({ query: listSubjectsQuerySchema }),
@@ -281,7 +278,7 @@ adminRouter.post(
   adminController.assignSubject,
 );
 
-/* ───────────────────────── F. Attendance Management ───────────────────────── */
+// F. Attendance Management
 adminRouter.get(
   '/attendance/stats',
   validate({ query: attendanceStatsQuerySchema }),
@@ -303,7 +300,7 @@ adminRouter.patch(
   adminController.updateAttendance,
 );
 
-/* ───────────────────────── G. Grades Management ───────────────────────── */
+// G. Grades Management
 adminRouter.get(
   '/grades/summary',
   validate({ query: gradeSummaryQuerySchema }),
@@ -326,7 +323,7 @@ adminRouter.delete(
   adminController.deleteGrade,
 );
 
-/* ───────────────────────── H. Homework Management ───────────────────────── */
+// H. Homework Management
 adminRouter.get(
   '/homework',
   validate({ query: listHomeworkQuerySchema }),
@@ -366,7 +363,7 @@ adminRouter.patch(
   adminController.updateHomeworkSubmission,
 );
 
-/* ───────────────────────── I. Announcements ───────────────────────── */
+// I. Announcements
 adminRouter.get(
   '/announcements',
   validate({ query: listAnnouncementsQuerySchema }),
@@ -403,7 +400,7 @@ adminRouter.delete(
   adminController.deleteAnnouncement,
 );
 
-/* ───────────────────────── J. Finance & Tuition Payments ───────────────────────── */
+// J. Finance & Tuition Payments
 adminRouter.get(
   '/finance/summary',
   validate({ query: financeSummaryQuerySchema }),
@@ -435,7 +432,7 @@ adminRouter.patch(
   adminController.updatePayment,
 );
 
-/* ───────────────────────── Parent <-> Administration Messaging ───────────────────────── */
+// Parent <-> Administration Messaging
 adminRouter.get('/messages', validate({ query: listMessagesQuerySchema }), listMessagesHandler);
 adminRouter.post('/messages', validate({ body: sendMessageSchema }), sendMessageHandler);
 adminRouter.get('/messages/:id', validate({ params: messageIdParamSchema }), getMessageHandler);

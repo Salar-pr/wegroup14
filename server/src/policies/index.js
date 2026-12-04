@@ -1,7 +1,7 @@
 /**
- * Public policy surface — import from `policies/index.js`, never from files.
+ * Policy helpers. Import them from here.
  *
- * Example (Task 03, student router):
+ * Example:
  *   import { readableStudentIds, assertStudentReadAccess } from '../../policies/index.js';
  *   const allowed = await readableStudentIds(req.auth);          // null = all
  *   const where = allowed ? { id: { in: allowed } } : {};

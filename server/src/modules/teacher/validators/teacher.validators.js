@@ -1,5 +1,5 @@
 /**
- * Teacher module — Zod validation schemas.
+ * Teacher module - Zod validation schemas.
  */
 import { z } from 'zod';
 import { paginationSchema } from '../../../utils/pagination.js';
@@ -32,7 +32,7 @@ export const listTeacherStudentsQuerySchema = paginationSchema.extend({
   search: z.string().trim().max(120).optional(),
 });
 
-/* ───────────────────────── Attendance ───────────────────────── */
+// Attendance
 
 export const listTeacherAttendanceQuerySchema = paginationSchema.extend({
   classroomId: uuidSchema.optional(),
@@ -79,7 +79,7 @@ export const updateTeacherAttendanceBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی ارسال کنید.',
   });
 
-/* ───────────────────────── Grades ───────────────────────── */
+// Grades
 
 export const listTeacherGradesQuerySchema = paginationSchema.extend({
   classroomId: uuidSchema.optional(),
@@ -120,7 +120,7 @@ export const updateTeacherGradeBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی نمره ارسال کنید.',
   });
 
-/* ───────────────────────── Homework ───────────────────────── */
+// Homework
 
 export const listTeacherHomeworkQuerySchema = paginationSchema.extend({
   classroomId: uuidSchema.optional(),
@@ -169,7 +169,7 @@ export const gradeTeacherSubmissionBodySchema = z
     message: 'حداقل نمره، بازخورد یا وضعیت تحویل را ارسال کنید.',
   });
 
-/* ───────────────────────── Announcements ───────────────────────── */
+// Announcements
 
 export const createTeacherAnnouncementBodySchema = z.object({
   title: z.string().trim().min(1, 'عنوان اطلاعیه الزامی است.').max(160),

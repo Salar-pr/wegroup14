@@ -1,14 +1,14 @@
 /**
- * Authentication service — the single place that touches credentials.
+ * Authentication service - the single place that touches credentials.
  *
  * Security notes
- *  • Passwords: bcrypt only, never logged, never returned.
- *  • Access token: short-lived JWT (default 15m).
- *  • Refresh token: opaque 48-byte random value in an HttpOnly cookie; only its
+ *  - Passwords: bcrypt only, never logged, never returned.
+ *  - Access token: short-lived JWT (default 15m).
+ *  - Refresh token: opaque 48-byte random value in an HttpOnly cookie; only its
  *    SHA-256 hash is stored. Every refresh rotates the token (old one revoked)
  *    inside one transaction, and reuse of an already-rotated token revokes the
  *    whole rotation family (theft detection).
- *  • `mustChangePassword` is enforced by middleware so an account still using
+ *  - `mustChangePassword` is enforced by middleware so an account still using
  *    its national-ID password cannot reach any other endpoint.
  */
 import { prisma, withTransaction } from '../config/database.js';
@@ -26,7 +26,7 @@ import {
 import { writeAuditLog } from '../utils/audit.js';
 import logger from '../utils/logger.js';
 
-/* ─────────────────────────── Public user shape ─────────────────────────── */
+// Public user shape
 
 /**
  * The only user representation that ever leaves the API.
@@ -48,7 +48,7 @@ export function toPublicUser(user) {
   };
 }
 
-/* ─────────────────────────── Cookie helpers ─────────────────────────── */
+// Cookie helpers
 
 export function refreshCookieOptions() {
   const { name: _name, ...options } = config.cookie;
@@ -68,7 +68,7 @@ export function readRefreshCookie(req) {
   return req.cookies?.[config.cookie.name] ?? null;
 }
 
-/* ─────────────────────────── Token issuing ─────────────────────────── */
+// Token issuing
 
 /**
  * Issues a fresh access token + refresh token pair and persists the refresh hash.
@@ -121,7 +121,7 @@ async function issueTokenPair(
   };
 }
 
-/* ─────────────────────────── Login ─────────────────────────── */
+// Login
 
 /**
  * @param {{ nationalId: string, password: string, ip?: string, userAgent?: string }} params
@@ -185,7 +185,7 @@ export async function loginUser({ nationalId, password, ip, userAgent }) {
   return { user: toPublicUser(updatedUser), tokens };
 }
 
-/* ─────────────────────────── Refresh rotation ─────────────────────────── */
+// Refresh rotation
 
 /**
  * Rotates a refresh token.
@@ -226,7 +226,7 @@ export async function rotateRefreshToken({ rawToken, ip, userAgent }) {
   if (!stored) invalid();
 
   // Reuse detection: a revoked token that still gets presented means either a
-  // replay attack or a stolen cookie — kill the entire family.
+  // replay attack or a stolen cookie - kill the entire family.
   if (stored.revokedAt) {
     await prisma.refreshToken.updateMany({
       where: { familyId: stored.familyId, revokedAt: null },
@@ -276,17 +276,24 @@ export async function rotateRefreshToken({ rawToken, ip, userAgent }) {
   return { user: toPublicUser(stored.user), tokens };
 }
 
-/* ─────────────────────────── Logout ─────────────────────────── */
+// Logout
 
 /** Revokes the presented refresh token (and clears the cookie on the response). */
 export async function logoutUser({ rawToken, userId, ip, userAgent }) {
+  let actorId = userId;
   if (rawToken) {
+    const tokenHash = hashToken(rawToken);
+    const stored = await prisma.refreshToken.findUnique({
+      where: { tokenHash },
+      select: { userId: true },
+    });
+    actorId = actorId ?? stored?.userId;
     await prisma.refreshToken.updateMany({
-      where: { tokenHash: hashToken(rawToken), revokedAt: null },
+      where: { tokenHash, revokedAt: null },
       data: { revokedAt: new Date() },
     });
   }
-  await writeAuditLog({ action: 'LOGOUT', userId, ip, userAgent });
+  await writeAuditLog({ action: 'LOGOUT', userId: actorId, ip, userAgent });
   return true;
 }
 
@@ -298,7 +305,7 @@ export async function revokeAllUserTokens(userId) {
   });
 }
 
-/* ─────────────────────────── Change password ─────────────────────────── */
+// Change password
 
 /**
  * Changes the password of the authenticated user.
@@ -368,7 +375,7 @@ export async function changePassword({
   return { user: toPublicUser(updatedUser), tokens };
 }
 
-/* ─────────────────────────── Current user ─────────────────────────── */
+// Current user
 
 /** Returns the authenticated user with role-specific profile summary. */
 export async function getCurrentUser(userId) {

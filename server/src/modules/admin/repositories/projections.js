@@ -1,7 +1,7 @@
 /**
  * Safe Prisma selection projections, pagination & audit wrappers for the Admin module.
  *
- * CRITICAL SECURITY RULE: `passwordHash` and refresh token hashes are NEVER selected or returned.
+ * `passwordHash` and refresh token hashes are never selected here.
  */
 import { writeAuditLog } from '../../../utils/audit.js';
 import { toPrismaPagination } from '../../../utils/pagination.js';
@@ -84,13 +84,13 @@ export function stripSensitiveUserFields(user) {
   return copy;
 }
 
-/** Shared `{ skip, take }` adapter built on Task 01's `toPrismaPagination`. */
+/** Shared `{ skip, take }` adapter built on `toPrismaPagination`. */
 export function toSkipTake({ page = 1, pageSize = 20, sortBy, sortOrder = 'desc' }) {
   return toPrismaPagination({ page, pageSize, sortBy, sortOrder });
 }
 
 /**
- * Produces `{ data, meta }` using Task 01's `buildPaginated(items, total, page, pageSize)`.
+ * Produces `{ data, meta }` using `buildPaginated(items, total, page, pageSize)`.
  * Controllers pass `result.data` and `result.meta` to `sendSuccess(res, result.data, result.meta)`.
  */
 export function paginateResult({ items, totalItems, page = 1, pageSize = 20 }) {
@@ -98,7 +98,7 @@ export function paginateResult({ items, totalItems, page = 1, pageSize = 20 }) {
 }
 
 /**
- * Writes an audit log entry mapped strictly to Task 01's `AuditAction` enum & `writeAuditLog` signature.
+ * Writes an audit log entry using the `AuditAction` enum and `writeAuditLog`.
  */
 export async function recordAdminAudit({
   actorId,

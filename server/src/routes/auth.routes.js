@@ -1,5 +1,5 @@
 /**
- * Authentication routes — owned by TASK 01.
+ * Auth routes:
  *
  *   POST /api/auth/login            national ID + password (rate limited)
  *   POST /api/auth/refresh          rotates the refresh cookie
@@ -30,7 +30,7 @@ import {
   setRefreshCookie,
 } from '../services/auth.service.js';
 
-/* ───────────────────────────── Schemas ───────────────────────────── */
+// Schemas
 
 /** Iranian national ID: exactly 10 digits (synthetic in this project). */
 const nationalIdSchema = z
@@ -64,7 +64,7 @@ export const changePasswordSchema = z
     { message: 'تکرار گذرواژه با گذرواژه جدید یکسان نیست.', path: ['confirmPassword'] },
   );
 
-/* ───────────────────────────── Router ───────────────────────────── */
+// Router
 
 export const authRouter = Router();
 
@@ -148,7 +148,7 @@ authRouter.post(
 
 /**
  * POST /api/auth/change-password
- * Requires a valid access token — but is allowed while mustChangePassword is true.
+ * Requires a valid access token - but is allowed while mustChangePassword is true.
  */
 authRouter.post(
   '/change-password',
