@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 /**
- * Vitest runs the backend only — no frontend assets.
+ * Vitest runs the backend only - no frontend assets.
  * `css.postcss` is forced empty so Vite does not try to load the React app's
  * Tailwind/PostCSS configuration from the repository root.
  */

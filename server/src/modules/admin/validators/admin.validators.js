@@ -1,5 +1,5 @@
 /**
- * Admin module — Zod validation schemas.
+ * Admin module - Zod validation schemas.
  *
  * All request bodies, query parameters, and URL route parameters are strictly
  * validated before reaching controllers/services.
@@ -7,7 +7,7 @@
 import { z } from 'zod';
 import { paginationSchema } from '../../../utils/pagination.js';
 
-/* ───────────────────────── Shared primitives ───────────────────────── */
+// Shared primitives
 
 export const uuidSchema = z.string().uuid('شناسه نامعتبر است.');
 
@@ -37,7 +37,7 @@ const optionalBooleanQuery = z
   .transform((val) => val === 'true')
   .optional();
 
-/* ───────────────────────── A. User Management ───────────────────────── */
+// A. User Management
 
 export const listUsersQuerySchema = paginationSchema.extend({
   search: z.string().trim().max(120).optional(),
@@ -85,7 +85,7 @@ export const resetPasswordBodySchema = z.object({
   newPassword: z.string().min(8).max(72).optional(),
 });
 
-/* ───────────────────────── B. Student Management ───────────────────────── */
+// B. Student Management
 
 export const listStudentsQuerySchema = paginationSchema.extend({
   search: z.string().trim().max(120).optional(),
@@ -164,7 +164,7 @@ export const studentParentParamsSchema = z.object({
   parentProfileId: uuidSchema,
 });
 
-/* ───────────────────────── C. Teacher Management ───────────────────────── */
+// C. Teacher Management
 
 export const listTeachersQuerySchema = paginationSchema.extend({
   search: z.string().trim().max(120).optional(),
@@ -214,7 +214,7 @@ export const teacherAssignmentParamsSchema = z.object({
   assignmentId: uuidSchema,
 });
 
-/* ───────────────────────── D. Class Management ───────────────────────── */
+// D. Class Management
 
 export const listClassesQuerySchema = paginationSchema.extend({
   search: z.string().trim().max(120).optional(),
@@ -273,7 +273,7 @@ export const upsertScheduleSlotBodySchema = z.object({
   room: z.string().trim().max(40).nullable().optional(),
 });
 
-/* ───────────────────────── E. Subject Management ───────────────────────── */
+// E. Subject Management
 
 export const listSubjectsQuerySchema = paginationSchema.extend({
   search: z.string().trim().max(80).optional(),
@@ -300,7 +300,7 @@ export const assignSubjectBodySchema = z.object({
   classroomId: uuidSchema,
 });
 
-/* ───────────────────────── F. Attendance Management ───────────────────────── */
+// F. Attendance Management
 
 export const listAttendanceQuerySchema = paginationSchema.extend({
   classroomId: uuidSchema.optional(),
@@ -359,7 +359,7 @@ export const updateAttendanceBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی ارسال کنید.',
   });
 
-/* ───────────────────────── G. Grades Management ───────────────────────── */
+// G. Grades Management
 
 export const listGradesQuerySchema = paginationSchema.extend({
   classroomId: uuidSchema.optional(),
@@ -412,7 +412,7 @@ export const updateGradeBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی ارسال کنید.',
   });
 
-/* ───────────────────────── H. Homework Management ───────────────────────── */
+// H. Homework Management
 
 export const listHomeworkQuerySchema = paginationSchema.extend({
   classroomId: uuidSchema.optional(),
@@ -469,7 +469,7 @@ export const updateSubmissionBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی تحویل تکلیف ارسال کنید.',
   });
 
-/* ───────────────────────── I. Announcements ───────────────────────── */
+// I. Announcements
 
 export const listAnnouncementsQuerySchema = paginationSchema.extend({
   audience: z.enum(['ALL', 'MANAGERS', 'TEACHERS', 'STUDENTS', 'PARENTS']).optional(),
@@ -513,7 +513,7 @@ export const updateAnnouncementBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی اطلاعیه ارسال کنید.',
   });
 
-/* ───────────────────────── J. Finance & Payments ───────────────────────── */
+// J. Finance & Payments
 
 export const listPaymentsQuerySchema = paginationSchema.extend({
   studentProfileId: uuidSchema.optional(),
@@ -546,7 +546,7 @@ export const recordPaymentSettleBodySchema = z.object({
   paidAt: z.coerce.date().optional(),
   /**
    * Optional partial settlement amount (`0 < paidAmount < payment.amount`).
-   * Because the frozen Prisma `PaymentStatus` enum contains `PENDING | PAID | OVERDUE | CANCELLED`
+   * Because the Prisma `PaymentStatus` enum contains `PENDING | PAID | OVERDUE | CANCELLED`
    * (and DB CHECK enforces `status = 'PAID' <=> paid_at IS NOT NULL`), a partial payment
    * atomically marks the settled portion as `PAID` and creates a companion `PENDING`
    * remainder row in the same transaction so outstanding balances remain 100% accurate.
@@ -571,7 +571,7 @@ export const updatePaymentBodySchema = z
     message: 'حداقل یک فیلد برای بروزرسانی رکورد مالی ارسال کنید.',
   });
 
-/* ───────────────────────── L. School Settings ───────────────────────── */
+// L. School Settings
 
 export const updateSchoolSettingsBodySchema = z
   .object({

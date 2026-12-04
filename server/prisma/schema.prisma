@@ -1,17 +1,11 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// مدرسه‌یار — Prisma schema (PostgreSQL)
-//
-// OWNER: TASK 01 (Backend Foundation). This file and everything inside
-// `server/prisma/migrations/` may only be modified by the backend owner.
-// Task 02 / Task 03 developers consume these models as-is.
+// مدرسه‌یار - Prisma schema (PostgreSQL)
 //
 // Conventions
-//  • UUID primary keys (`@db.Uuid`, `@default(uuid())`).
-//  • Soft deletion (`deletedAt`) only where an audit trail matters (User).
-//  • Money is Decimal(14,2) in Iranian Toman.
-//  • Scores are Decimal(4,2) on a 0..20 scale (validated by CHECK constraints
+//  - UUID primary keys (`@db.Uuid`, `@default(uuid())`).
+//  - Soft deletion (`deletedAt`) only where an audit trail matters (User).
+//  - Money is Decimal(14,2) in Iranian Toman.
+//  - Scores are Decimal(4,2) on a 0..20 scale (validated by CHECK constraints
 //    added in the initial migration, since Prisma does not model CHECKs).
-// ─────────────────────────────────────────────────────────────────────────────
 
 generator client {
   provider = "prisma-client-js"
@@ -22,7 +16,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ───────────────────────────── Enums ─────────────────────────────
+// Enums
 
 enum Role {
   MANAGER
@@ -120,11 +114,11 @@ enum AuditAction {
   SEED_EXECUTED
 }
 
-// ───────────────────────────── Identity ─────────────────────────────
+// Identity
 
 model User {
   id                 String    @id @default(uuid()) @db.Uuid
-  /// Synthetic national ID — the login identifier. Unique across the school.
+  /// Synthetic national ID - the login identifier. Unique across the school.
   nationalId         String    @unique @map("national_id") @db.VarChar(10)
   firstName          String    @map("first_name") @db.VarChar(60)
   lastName           String    @map("last_name") @db.VarChar(60)
@@ -238,7 +232,7 @@ model ParentStudent {
   @@map("parent_students")
 }
 
-// ───────────────────────────── Academic ─────────────────────────────
+// Academic
 
 model Classroom {
   id               String   @id @default(uuid()) @db.Uuid
@@ -376,7 +370,7 @@ model Attendance {
   @@map("attendance")
 }
 
-// ───────────────────────────── Coursework ─────────────────────────────
+// Coursework
 
 model Homework {
   id               String   @id @default(uuid()) @db.Uuid
@@ -420,7 +414,7 @@ model HomeworkSubmission {
   @@map("homework_submissions")
 }
 
-// ───────────────────────────── Communication ─────────────────────────────
+// Communication
 
 model Announcement {
   id           String               @id @default(uuid()) @db.Uuid
@@ -487,7 +481,7 @@ model Message {
   @@map("messages")
 }
 
-// ───────────────────────────── Finance ─────────────────────────────
+// Finance
 
 model Payment {
   id               String         @id @default(uuid()) @db.Uuid
@@ -512,12 +506,12 @@ model Payment {
   @@map("payments")
 }
 
-// ───────────────────────────── Auth / security ─────────────────────────────
+// Auth / security
 
 model RefreshToken {
   id           String    @id @default(uuid()) @db.Uuid
   userId       String    @map("user_id") @db.Uuid
-  /// SHA-256 of the opaque refresh token — the raw value is never stored.
+  /// SHA-256 of the opaque refresh token - the raw value is never stored.
   tokenHash    String    @unique @map("token_hash") @db.VarChar(64)
   /// Rotation family: every token descending from one login shares this id.
   familyId     String    @map("family_id") @db.Uuid

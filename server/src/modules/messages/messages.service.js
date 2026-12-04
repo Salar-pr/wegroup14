@@ -1,14 +1,7 @@
 /**
- * Messaging module — parent ↔ school administration.
- *
- * Scope (per the Task 03 contract): a PARENT may message the school
- * administration (the MANAGER account), and the MANAGER may reply. Teachers
- * never receive these messages — there is no approved communication
- * permission for that in this task.
- *
- * These services are role-aware and framework-agnostic so they can be
- * mounted from either the parent router (owned here) or a future admin
- * router (owned by another task) without duplicating logic.
+ * Messages between parents and the school office.
+ * A parent can only write to the manager account and the manager can reply.
+ * Used by both the parent and the admin routers.
  */
 import { prisma } from '../../config/database.js';
 import { forbidden, notFound } from '../../errors/AppError.js';
@@ -45,7 +38,7 @@ export async function sendMessage(auth, { subject, body, receiverUserId }) {
   let targetReceiverId;
 
   if (auth.role === ROLES.PARENT) {
-    // A parent can only ever reach school administration — the receiver is
+    // A parent can only ever reach school administration - the receiver is
     // never taken from the request body, which prevents messaging arbitrary
     // users (teachers included).
     const manager = await getActiveManager();

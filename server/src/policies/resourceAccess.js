@@ -2,15 +2,13 @@
  * Resource-level authorization policies (defence against IDOR).
  *
  * Role middleware answers "may this *role* call this route?".
- * These policies answer "may this *user* touch this *record*?" — and they are
+ * These policies answer "may this *user* touch this *record*?" - and they are
  * the only correct way to protect student-scoped data:
  *
- *   MANAGER  → whole school.
- *   TEACHER  → only classrooms/subjects explicitly assigned to them.
- *   STUDENT  → only their own profile and records.
- *   PARENT   → only their linked children, read-only.
- *
- * Task 02 / Task 03 MUST call these helpers instead of trusting IDs from the URL.
+ *   MANAGER  -> whole school.
+ *   TEACHER  -> only classrooms/subjects explicitly assigned to them.
+ *   STUDENT  -> only their own profile and records.
+ *   PARENT   -> only their linked children, read-only.
  */
 import { prisma } from '../config/database.js';
 import { forbidden, notFound } from '../errors/AppError.js';
@@ -101,7 +99,7 @@ export async function assertStudentReadAccess(auth, studentProfileId) {
 
 /**
  * Write access to student records: MANAGER always, TEACHER only for their own
- * classrooms, STUDENT and PARENT never (parents are read-only by contract).
+ * classrooms, STUDENT and PARENT never (parents are read-only).
  */
 export async function assertStudentWriteAccess(auth, studentProfileId) {
   if (auth.role === ROLES.MANAGER) return true;

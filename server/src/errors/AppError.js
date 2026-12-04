@@ -13,7 +13,7 @@ export class AppError extends Error {
    * @param {object} [options]
    * @param {number} [options.statusCode]
    * @param {string} [options.code]
-   * @param {unknown} [options.details] validation details, field errors, …
+   * @param {unknown} [options.details] validation details, field errors, ...
    * @param {boolean} [options.isOperational]
    * @param {Error} [options.cause]
    */

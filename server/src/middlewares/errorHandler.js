@@ -2,10 +2,10 @@
  * Centralized error handling: the ONLY place that turns errors into responses.
  *
  * Guarantees
- *  • Known (operational) errors keep their status, code and safe message.
- *  • Unknown errors become a generic 500 in production (no stacks, no internals).
- *  • Passwords, tokens and hashes never appear in logs (logger redacts them).
- *  • Prisma errors are mapped to meaningful HTTP responses.
+ *  - Known (operational) errors keep their status, code and safe message.
+ *  - Unknown errors become a generic 500 in production (no stacks, no internals).
+ *  - Passwords, tokens and hashes never appear in logs (logger redacts them).
+ *  - Prisma errors are mapped to meaningful HTTP responses.
  */
 import { Prisma } from '@prisma/client';
 import config from '../config/environment.js';

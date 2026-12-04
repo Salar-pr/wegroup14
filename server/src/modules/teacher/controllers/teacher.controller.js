@@ -1,5 +1,5 @@
 /**
- * Teacher module — HTTP controllers.
+ * Teacher module - HTTP controllers.
  */
 import { asyncHandler } from '../../../utils/asyncHandler.js';
 import { sendCreated, sendSuccess } from '../../../utils/response.js';
@@ -48,7 +48,7 @@ export const getSchedule = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── Attendance ───────────────────────── */
+// Attendance
 
 export const listAttendance = asyncHandler(async (req, res) => {
   const { data, meta } = await teacherService.listAttendance(req.auth, req.query);
@@ -74,7 +74,7 @@ export const updateAttendance = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── Grades ───────────────────────── */
+// Grades
 
 export const listGrades = asyncHandler(async (req, res) => {
   const { data, meta } = await teacherService.listGrades(req.auth, req.query);
@@ -96,7 +96,7 @@ export const updateGrade = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── Homework ───────────────────────── */
+// Homework
 
 export const listHomework = asyncHandler(async (req, res) => {
   const { data, meta } = await teacherService.listHomework(req.auth, req.query);
@@ -143,7 +143,7 @@ export const gradeHomeworkSubmission = asyncHandler(async (req, res) => {
   return sendSuccess(res, result);
 });
 
-/* ───────────────────────── Announcements ───────────────────────── */
+// Announcements
 
 export const listAnnouncements = asyncHandler(async (req, res) => {
   const result = await teacherService.listAnnouncements(req.auth);

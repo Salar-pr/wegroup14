@@ -1,6 +1,6 @@
 /**
  * Wraps an async route handler so rejected promises reach the error handler.
- * Usage: `router.get('/', asyncHandler(async (req, res) => { … }));`
+ * Usage: `router.get('/', asyncHandler(async (req, res) => { ... }));`
  */
 export function asyncHandler(handler) {
   if (typeof handler !== 'function') {

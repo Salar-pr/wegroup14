@@ -3,8 +3,6 @@
  *
  * Success:  { success: true,  data, meta? }
  * Failure:  { success: false, error: { code, message, details? }, requestId }
- *
- * Task 02 / 03 developers MUST use these helpers so the frontend sees one shape.
  */
 
 /** @param {import('express').Response} res */

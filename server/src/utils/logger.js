@@ -9,7 +9,7 @@ const SENSITIVE_KEY_PATTERN = /pass(word)?|token|secret|authorization|cookie|has
 
 /**
  * Secrets sometimes hide inside free-form strings (stack traces, driver errors),
- * so plain strings are scrubbed too — `password=x`, `token: y`, bearer headers.
+ * so plain strings are scrubbed too - `password=x`, `token: y`, bearer headers.
  */
 const INLINE_SECRET_PATTERN =
   /((?:password|passwd|token|secret|apikey|api_key|authorization|bearer)\s*[=:]\s*)([^\s,;]+)/gi;

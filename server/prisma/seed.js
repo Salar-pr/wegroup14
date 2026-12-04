@@ -1,15 +1,15 @@
 /**
- * Idempotent seed script — synthetic demonstration data only.
+ * Idempotent seed script - synthetic demonstration data only.
  *
  * Run: `npm run db:seed` (or `npx prisma db seed`).
  *
  * Guarantees
- *  • Re-running it never duplicates rows (every write is an upsert on a natural key).
- *  • All national IDs are obviously synthetic (00…), never real people.
- *  • Every password equals the user's national ID, hashed with bcrypt, and every
+ *  - Re-running it never duplicates rows (every write is an upsert on a natural key).
+ *  - All national IDs are obviously synthetic (00...), never real people.
+ *  - Every password equals the user's national ID, hashed with bcrypt, and every
  *    account starts with `mustChangePassword = true`.
- *  • Exactly one MANAGER exists (also enforced by a partial unique index).
- *  • Multi-step writes run inside transactions.
+ *  - Exactly one MANAGER exists (also enforced by a partial unique index).
+ *  - Multi-step writes run inside transactions.
  */
 import bcrypt from 'bcrypt';
 import { PrismaClient } from '@prisma/client';
@@ -19,7 +19,7 @@ const SALT_ROUNDS = Number(process.env.BCRYPT_SALT_ROUNDS ?? 12);
 const ACADEMIC_YEAR = '۱۴۰۴-۱۴۰۵';
 const MANAGER_NATIONAL_ID = process.env.SEED_MANAGER_NATIONAL_ID ?? '0010000001';
 
-/* ───────────────────────── helpers ───────────────────────── */
+// helpers
 
 const dateOnly = (isoDate) => new Date(`${isoDate}T00:00:00.000Z`);
 
@@ -54,7 +54,7 @@ async function upsertUser({ nationalId, firstName, lastName, role, email, phone 
   });
 }
 
-/* ───────────────────────── data sets ───────────────────────── */
+// data sets
 
 const TEACHERS = [
   { nationalId: '0020000001', firstName: 'مریم', lastName: 'رضایی', specialty: 'ریاضی', email: 'm.rezaei@school.ir', phone: '09120000001' },
@@ -81,9 +81,9 @@ const STUDENTS = [
 ];
 
 const CLASSROOMS = [
-  { name: 'دهم ریاضی — الف', gradeLevel: 'دهم', fieldOfStudy: 'ریاضی', capacity: 32, room: '۱۰۱' },
-  { name: 'یازدهم تجربی — الف', gradeLevel: 'یازدهم', fieldOfStudy: 'تجربی', capacity: 30, room: '۲۰۲' },
-  { name: 'دوازدهم انسانی — الف', gradeLevel: 'دوازدهم', fieldOfStudy: 'انسانی', capacity: 28, room: '۳۰۳' },
+  { name: 'دهم ریاضی - الف', gradeLevel: 'دهم', fieldOfStudy: 'ریاضی', capacity: 32, room: '۱۰۱' },
+  { name: 'یازدهم تجربی - الف', gradeLevel: 'یازدهم', fieldOfStudy: 'تجربی', capacity: 30, room: '۲۰۲' },
+  { name: 'دوازدهم انسانی - الف', gradeLevel: 'دوازدهم', fieldOfStudy: 'انسانی', capacity: 28, room: '۳۰۳' },
 ];
 
 const SUBJECTS = [
@@ -102,10 +102,10 @@ const PARENTS = [
   { nationalId: '0040000004', firstName: 'شهرام', lastName: 'نیک‌پور', childNationalIds: ['0030000009'], relation: 'GUARDIAN', occupation: 'حسابدار' },
 ];
 
-/* ───────────────────────── main ───────────────────────── */
+// main
 
 async function main() {
-  console.log('⏳ Seeding started …');
+  console.log('Seeding...');
 
   /* 1. Manager (exactly one, enforced by a partial unique index) */
   const manager = await upsertUser({
@@ -116,7 +116,7 @@ async function main() {
     email: 'manager@school.ir',
     phone: '09120000000',
   });
-  console.log(`✅ manager: ${manager.nationalId}`);
+  console.log(`manager: ${manager.nationalId}`);
 
   /* 2. School settings (singleton row) */
   await prisma.schoolSettings.upsert({
@@ -136,7 +136,7 @@ async function main() {
       postalCode: '1234567890',
     },
   });
-  console.log('✅ school settings');
+  console.log('school settings');
 
   /* 3. Classrooms */
   const classrooms = [];
@@ -147,7 +147,7 @@ async function main() {
       create: { ...item, academicYear: ACADEMIC_YEAR },
     });
     classrooms.push(classroom);
-    console.log(`✅ classroom ${index + 1}/3: ${classroom.name}`);
+    console.log(`classroom ${index + 1}/3: ${classroom.name}`);
   }
 
   /* 4. Subjects */
@@ -160,7 +160,7 @@ async function main() {
     });
     subjects.push(subject);
   }
-  console.log(`✅ subjects: ${subjects.length}`);
+  console.log(`subjects: ${subjects.length}`);
 
   /* 5. Teachers + teacher/class/subject assignments */
   const teachers = [];
@@ -198,7 +198,7 @@ async function main() {
       });
     }
   }
-  console.log(`✅ teachers: ${teachers.length}`);
+  console.log(`teachers: ${teachers.length}`);
 
   /* 6. Homeroom teachers */
   for (const [index, classroom] of classrooms.entries()) {
@@ -235,9 +235,9 @@ async function main() {
     });
     students.push(student);
   }
-  console.log(`✅ students: ${students.length}`);
+  console.log(`students: ${students.length}`);
 
-  /* 8. Parents + parent ↔ student links */
+  /* 8. Parents + parent <-> student links */
   for (const [index, item] of PARENTS.entries()) {
     const user = await upsertUser({
       nationalId: item.nationalId,
@@ -277,7 +277,7 @@ async function main() {
       });
     }
   }
-  console.log(`✅ parents: ${PARENTS.length}`);
+  console.log(`parents: ${PARENTS.length}`);
 
   /* 9. Timetable (3 days × 4 periods per classroom) */
   const periods = [
@@ -314,9 +314,9 @@ async function main() {
       }
     }
   }
-  console.log('✅ schedule entries');
+  console.log('schedule entries');
 
-  /* 10. Grades, attendance, homework + submissions, payments — in one transaction */
+  /* 10. Grades, attendance, homework + submissions, payments - in one transaction */
   await prisma.$transaction(async (tx) => {
     /* Grades: 3 per student across different subjects */
     for (const [index, student] of students.entries()) {
@@ -378,7 +378,7 @@ async function main() {
     for (const [classIndex, classroom] of classrooms.entries()) {
       const subject = subjects[classIndex % subjects.length];
       const teacher = teachers[classIndex % teachers.length];
-      const title = `تمرین ${subject.name} — سری ${classIndex + 1}`;
+      const title = `تمرین ${subject.name} - سری ${classIndex + 1}`;
       let homework = await tx.homework.findFirst({
         where: { classroomId: classroom.id, title },
         select: { id: true, dueDate: true },
@@ -446,7 +446,7 @@ async function main() {
       }
     }
   });
-  console.log('✅ grades, attendance, homework, submissions, payments');
+  console.log('grades, attendance, homework, submissions, payments');
 
   /* 11. Announcements (with audiences) */
   const announcements = [
@@ -486,7 +486,7 @@ async function main() {
       });
     }
   }
-  console.log(`✅ announcements: ${announcements.length}`);
+  console.log(`announcements: ${announcements.length}`);
 
   /* 12. A couple of internal messages */
   const messagePairs = [
@@ -510,7 +510,7 @@ async function main() {
       });
     }
   }
-  console.log('✅ messages');
+  console.log('messages');
 
   /* 13. Seed audit entry */
   await prisma.auditLog.create({
@@ -522,17 +522,17 @@ async function main() {
     },
   });
 
-  console.log('\n🎉 Seed completed.');
-  console.log('   Demo accounts (password = national ID, change required on first login):');
-  console.log(`   • MANAGER  ${MANAGER_NATIONAL_ID}  / ${MANAGER_NATIONAL_ID}`);
-  console.log('   • TEACHER  0020000001            / 0020000001');
-  console.log('   • STUDENT  0030000001            / 0030000001');
-  console.log('   • PARENT   0040000001            / 0040000001');
+  console.log('\nSeed completed.');
+  console.log('Demo accounts (password = national ID):');
+  console.log(`  MANAGER  ${MANAGER_NATIONAL_ID}`);
+  console.log('  TEACHER  0020000001');
+  console.log('  STUDENT  0030000001');
+  console.log('  PARENT   0040000001');
 }
 
 main()
   .catch((error) => {
-    console.error('❌ Seed failed:', error.message);
+    console.error('Seed failed:', error.message);
     process.exitCode = 1;
   })
   .finally(async () => {

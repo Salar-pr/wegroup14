@@ -1,5 +1,5 @@
 /**
- * `validate` — request validation with Zod.
+ * `validate` - request validation with Zod.
  *
  * Every router uses the same middleware so error shapes stay identical:
  *   { success:false, error:{ code:'VALIDATION_ERROR', message, details:[{path,message}] }, requestId }

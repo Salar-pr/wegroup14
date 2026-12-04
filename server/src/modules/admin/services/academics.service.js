@@ -1,5 +1,5 @@
 /**
- * Admin — F. Attendance, G. Grades & H. Homework Services.
+ * Admin - F. Attendance, G. Grades & H. Homework Services.
  */
 import { prisma, withTransaction } from '../../../config/database.js';
 import { badRequest, conflict, notFound } from '../../../errors/AppError.js';
@@ -102,7 +102,7 @@ export async function syncStudentGpa(tx, studentProfileId) {
   return overallAverage;
 }
 
-/* ───────────────────────── F. Attendance Management ───────────────────────── */
+// F. Attendance Management
 
 export async function listAttendance(query) {
   const { page, pageSize, classroomId, studentProfileId, status, date, from, to } = query;
@@ -350,7 +350,7 @@ export async function updateAttendance(id, data, context = {}) {
   return record;
 }
 
-/* ───────────────────────── G. Grades Management ───────────────────────── */
+// G. Grades Management
 
 export async function listGrades(query) {
   const { page, pageSize, classroomId, subjectId, studentProfileId, teacherProfileId, type } =
@@ -585,7 +585,7 @@ export async function deleteGrade(id, context = {}) {
   });
 }
 
-/* ───────────────────────── H. Homework Management ───────────────────────── */
+// H. Homework Management
 
 function formatHomeworkAdmin(hw) {
   return {

@@ -17,7 +17,7 @@ export const MANAGEMENT_ROLES = Object.freeze([ROLES.MANAGER]);
 /** Roles that may read a given classroom's roster. */
 export const CLASS_READ_ROLES = Object.freeze([ROLES.MANAGER, ROLES.TEACHER]);
 
-/** Persian labels — handy for API responses consumed by the UI. */
+/** Persian labels - handy for API responses consumed by the UI. */
 export const ROLE_LABELS = Object.freeze({
   MANAGER: 'مدیر مدرسه',
   TEACHER: 'معلم',

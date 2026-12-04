@@ -1,7 +1,7 @@
 /**
- * `authenticate` — verifies the Bearer access token and attaches `req.auth`.
+ * `authenticate` - verifies the Bearer access token and attaches `req.auth`.
  *
- * Attached contract (used by every downstream router):
+ * Sets:
  *   req.auth = { userId, role, mustChangePassword, token }
  *
  * The user is re-read from the database on each request so that deactivation,
@@ -47,7 +47,7 @@ export const authenticate = asyncHandler(async (req, _res, next) => {
   if (!user) throw unauthorized('کاربر این توکن دیگر موجود نیست.', ERROR_CODES.UNAUTHORIZED);
   if (!user.isActive) throw unauthorized('حساب کاربری غیرفعال شده است.', ERROR_CODES.UNAUTHORIZED);
 
-  // Password changed after this token was minted → the session is stale.
+  // Password changed after this token was minted -> the session is stale.
   const currentPasswordVersion = user.passwordChangedAt?.getTime() ?? 0;
   const tokenPasswordVersion = typeof payload.pv === 'number' ? payload.pv : 0;
   if (tokenPasswordVersion !== currentPasswordVersion) {

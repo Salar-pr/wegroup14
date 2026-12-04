@@ -1,5 +1,5 @@
 /**
- * Parent API — integration tests against a real PostgreSQL test database.
+ * Parent API - integration tests against a real PostgreSQL test database.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';

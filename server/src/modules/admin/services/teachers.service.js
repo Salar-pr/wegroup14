@@ -1,5 +1,5 @@
 /**
- * Admin — C. Teacher Management Service.
+ * Admin - C. Teacher Management Service.
  */
 import { prisma, withTransaction } from '../../../config/database.js';
 import { ROLES } from '../../../constants/roles.js';

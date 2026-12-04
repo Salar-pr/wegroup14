@@ -1,5 +1,5 @@
 /**
- * Messaging module — parent ↔ school administration.
+ * Messaging module - parent <-> school administration.
  *
  * The router surface lives at `/api/parent/messages` (see `routes/parent.routes.js`
  * for why there is no standalone `/api/messages` mount). The manager side is

@@ -1,9 +1,9 @@
 /**
  * Password hashing + policy.
  *
- * • bcrypt with a configurable cost (default 12).
- * • Plaintext passwords never leave this module: no logging, no returns.
- * • Policy: ≥ 8 characters, at least one letter and one digit, and it may not
+ * - bcrypt with a configurable cost (default 12).
+ * - Plaintext passwords never leave this module: no logging, no returns.
+ * - Policy: ≥ 8 characters, at least one letter and one digit, and it may not
  *   equal the user's national ID (the initial password).
  */
 import bcrypt from 'bcrypt';

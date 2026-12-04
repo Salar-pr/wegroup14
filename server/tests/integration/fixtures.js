@@ -1,8 +1,7 @@
 /**
- * Extra fixtures for the Task 03 (student/parent/messages) test suites.
+ * Extra fixtures for the student/parent/messages tests.
  *
- * Builds on top of the shared `createFixtures()` (tests/helpers/db.js, owned
- * by TASK 01) instead of modifying it, and adds the records needed to
+ * Builds on `createFixtures()` from tests/helpers/db.js and adds the records needed to
  * exercise schedules, grades, attendance, homework, announcements, payments
  * and a second linked child (for the "switch between children" scenarios).
  */

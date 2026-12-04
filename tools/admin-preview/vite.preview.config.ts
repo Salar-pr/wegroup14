@@ -1,11 +1,5 @@
 /**
- * DEV-ONLY vite config used to preview the admin feature in isolation.
- *
- * It reuses the project's real vite config and only adds a tiny middleware
- * that serves `preview.html` at `/`, so the sandbox preview shows the admin
- * dashboard instead of the app entry (which still renders the role
- * placeholder until the router swap is approved by the team leader).
- *
+ * Dev-only vite config that serves preview.html at / to preview the admin panel.
  * Usage: npx vite --config tools/admin-preview/vite.preview.config.ts
  */
 import { defineConfig, mergeConfig, type Plugin } from 'vite';

@@ -88,7 +88,7 @@ export async function createFixtures() {
 
   const classroom = await prisma.classroom.create({
     data: {
-      name: 'دهم ریاضی — الف',
+      name: 'دهم ریاضی - الف',
       academicYear: '۱۴۰۴-۱۴۰۵',
       gradeLevel: 'دهم',
       fieldOfStudy: 'ریاضی',
@@ -97,7 +97,7 @@ export async function createFixtures() {
   });
   const otherClassroom = await prisma.classroom.create({
     data: {
-      name: 'یازدهم تجربی — الف',
+      name: 'یازدهم تجربی - الف',
       academicYear: '۱۴۰۴-۱۴۰۵',
       gradeLevel: 'یازدهم',
       fieldOfStudy: 'تجربی',

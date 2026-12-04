@@ -1,5 +1,5 @@
 /**
- * Admin — D. Class Management & E. Subject Management Services.
+ * Admin - D. Class Management & E. Subject Management Services.
  */
 import { prisma, withTransaction } from '../../../config/database.js';
 import { badRequest, conflict, notFound } from '../../../errors/AppError.js';
@@ -111,7 +111,7 @@ async function validateActiveTeacher(tx, teacherProfileId) {
   return teacher;
 }
 
-/* ───────────────────────── D. Class Management ───────────────────────── */
+// D. Class Management
 
 export async function listClasses(query) {
   const { page, pageSize, search, gradeLevel, academicYear } = query;
@@ -507,7 +507,7 @@ export async function deleteScheduleSlot(scheduleId, context = {}) {
   });
 }
 
-/* ───────────────────────── E. Subject Management ───────────────────────── */
+// E. Subject Management
 
 export async function listSubjects(query) {
   const { page, pageSize, search } = query;

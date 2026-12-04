@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const sendMessageSchema = z.object({
   subject: z.string().trim().max(160).optional(),
   body: z.string({ required_error: 'متن پیام الزامی است.' }).trim().min(1, 'متن پیام الزامی است.').max(5000),
-  // Only used by MANAGER replies — ignored (server-derived) for PARENT senders.
+  // Only used by MANAGER replies - ignored (server-derived) for PARENT senders.
   receiverUserId: z.string().uuid('شناسه گیرنده نامعتبر است.').optional(),
 });
 

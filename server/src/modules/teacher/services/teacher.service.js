@@ -1,5 +1,5 @@
 /**
- * Teacher module — Business logic & resource-scoped academic operations.
+ * Teacher module - Business logic & resource-scoped academic operations.
  */
 import { prisma } from '../../../config/database.js';
 import { forbidden, notFound } from '../../../errors/AppError.js';
@@ -283,7 +283,7 @@ export async function getOwnSchedule(auth) {
   return slots;
 }
 
-/* ───────────────────────── Attendance ───────────────────────── */
+// Attendance
 
 export async function listAttendance(auth, query) {
   const ctx = await resolveTeacherContext(auth);
@@ -358,7 +358,7 @@ export async function updateAttendance(auth, attendanceId, data, context = {}) {
   });
 }
 
-/* ───────────────────────── Grades ───────────────────────── */
+// Grades
 
 export async function listGrades(auth, query) {
   const ctx = await resolveTeacherContext(auth);
@@ -411,7 +411,7 @@ export async function updateGrade(auth, gradeId, data, context = {}) {
   });
 }
 
-/* ───────────────────────── Homework & Submissions ───────────────────────── */
+// Homework & Submissions
 
 export async function listHomework(auth, query) {
   const ctx = await resolveTeacherContext(auth);
@@ -474,7 +474,7 @@ export async function gradeHomeworkSubmission(auth, homeworkId, submissionId, da
   });
 }
 
-/* ───────────────────────── Announcements ───────────────────────── */
+// Announcements
 
 export async function listAnnouncements(auth) {
   const ctx = await resolveTeacherContext(auth);

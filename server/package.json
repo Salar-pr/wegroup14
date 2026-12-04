@@ -2,7 +2,7 @@
   "name": "school-management-server",
   "version": "1.0.0",
   "private": true,
-  "description": "مدرسه‌یار — Backend API (Express + PostgreSQL + Prisma + JWT)",
+  "description": "مدرسه‌یار - Backend API (Express + PostgreSQL + Prisma + JWT)",
   "type": "module",
   "main": "src/server.js",
   "engines": {

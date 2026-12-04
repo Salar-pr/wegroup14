@@ -18,7 +18,7 @@ async function setupSeededUsersReady() {
   };
 }
 
-describeDb('admin API (`/api/admin`) — integration', () => {
+describeDb('admin API (`/api/admin`) - integration', () => {
   let app;
   let fx;
 
